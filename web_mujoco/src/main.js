@@ -680,9 +680,9 @@ async function main() {
     reobserveGrasp: async (id, signal, previousPosition) => {
       yoloGraspStatusEl.textContent = t('grasp.yoloReobserving');
       const observation = await observeYoloGrasp(view, id, signal, yoloGraspPreviewEl, previousPosition,
-        (confidence, threshold) => {
+        (confidence, threshold, hasPose) => {
           yoloGraspConfidenceRecheckEl.hidden = false;
-          yoloGraspConfidenceRecheckEl.textContent = t('grasp.yoloConfidenceRecheck', {
+          yoloGraspConfidenceRecheckEl.textContent = t(hasPose ? 'grasp.yoloTargetConfidenceRecheck' : 'grasp.yoloConfidenceRecheck', {
             confidence: (confidence * 100).toFixed(1), threshold: Math.round(threshold * 100)
           });
         });
@@ -973,9 +973,9 @@ async function main() {
     renderGraspControls();
     try {
       const observed = await observeYoloGrasp(view, target, request.signal, yoloGraspPreviewEl, undefined,
-        (confidence, threshold) => {
+        (confidence, threshold, hasPose) => {
           yoloGraspConfidenceInitialEl.hidden = false;
-          yoloGraspConfidenceInitialEl.textContent = t('grasp.yoloConfidenceInitial', {
+          yoloGraspConfidenceInitialEl.textContent = t(hasPose ? 'grasp.yoloTargetConfidenceInitial' : 'grasp.yoloConfidenceInitial', {
             confidence: (confidence * 100).toFixed(1), threshold: Math.round(threshold * 100)
           });
         });

@@ -27,7 +27,9 @@ try {
     { id: 'red' },
     { id: 'yellow' },
     // The arm changes the second camera image enough to put YOLOE just below 40%.
-    { id: 'yellow', keys: 'wwwwaaaa', expected: [390, -140] }
+    { id: 'yellow', keys: 'wwwwaaaa', expected: [390, -140] },
+    // The original image scores below 35% here. The color-adjusted pass recovers it.
+    { id: 'yellow', keys: 'wwwaaaaaa', expected: [375, -110] }
   ]) {
     await page.locator('#reset').click();
     await select(id);
@@ -58,14 +60,14 @@ try {
 
   await page.locator('#reset').click();
   await select('yellow');
-  for (const key of 'wwwwwaaaa') await page.keyboard.press(key);
+  for (let step = 0; step < 16; step++) await page.keyboard.press('w');
   await start.click();
   await page.waitForFunction(() => document.getElementById('yolo-grasp-status').textContent.startsWith('No reliable'), null, { timeout: 120000 });
   assert.match(await page.locator('#yolo-grasp-confidence-initial').textContent(), /\d+\.\d%/);
   assert(await page.locator('#yolo-grasp-confidence-recheck').isHidden());
 
   assert.deepEqual(errors, []);
-  console.log('Five browser YOLO grasps completed with no page errors');
+  console.log('Six browser YOLO grasps completed with no page errors');
 } finally {
   await browser.close();
 }

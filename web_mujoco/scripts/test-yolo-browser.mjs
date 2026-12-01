@@ -20,6 +20,12 @@ try {
     assert(Math.hypot(pose.position.x - expected[0], pose.position.y - expected[1]) < .008, `${id}: ${JSON.stringify(pose)}`);
     console.log(`${id}: ${Math.round(pose.confidence * 100)}%, ${JSON.stringify(pose.position)}`);
   }
+  const { baseline, pose } = results.dimYellow;
+  assert(pose, 'Dim yellow target must yield a valid grasp pose');
+  assert(pose.confidence > baseline + .02, `Dim yellow target confidence did not improve: ${baseline} → ${pose.confidence}`);
+  assert(Math.hypot(pose.position.x - .33, pose.position.y + .20) < .008, JSON.stringify(pose));
+  console.log(`Dim yellow: ${(baseline * 100).toFixed(1)}% → ${(pose.confidence * 100).toFixed(1)}%`);
   assert.equal(results.flatMarker, null, 'A flat surface must not be accepted as a raised object');
-  console.log('Flat marker rejected');
+  assert.equal(results.dimFlatMarker, null, 'The enhanced pass must also reject flat depth');
+  console.log('Flat markers rejected in both lighting conditions');
 } finally { await browser.close(); }

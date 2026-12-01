@@ -1,5 +1,5 @@
 import { paintCameraFrame } from './camera-sampler.js';
-import { MAX_GRASP_REOBSERVATION_SHIFT } from './grasp-reobservation.js';
+import { MAX_GRASP_FRAME_AGE_MS, MAX_GRASP_REOBSERVATION_SHIFT } from './grasp-reobservation.js';
 import { pixelToWorld } from './rgbd-perception.js';
 import { detectYolo, initializeYolo } from './yolo-browser-runtime.js';
 
@@ -8,6 +8,8 @@ const TABLE_HEIGHT = 0.10;
 const MIN_CONFIDENCE = 0.35;
 const MIN_REOBSERVATION_CONFIDENCE = 0.35;
 const CONFIRMED_REOBSERVATION_CONFIDENCE = 0.40;
+const ENHANCE_BELOW_CONFIDENCE = 0.50;
+const LOW_CONFIDENCE_FILTER = 'brightness(1.25) saturate(1.7)';
 const SHAPES = {
   red: { length: 0.045, width: 0.045, height: 0.045 },
   blue: { length: 0.052, width: 0.032, height: 0.038 },
@@ -85,6 +87,15 @@ function measuredPose(frame, detection) {
     yaw: shape.round ? 0 : fit.yaw, confidence: detection.confidence };
 }
 
+function measuredCandidates(frame, detections, id, minConfidence) {
+  return detections.filter(item => item.id === id && Number.isFinite(item.confidence) && item.confidence >= minConfidence)
+    .map(detection => ({ detection, pose: measuredPose(frame, detection) })).filter(item => item.pose);
+}
+
+function isNear(position, reference) {
+  return Math.hypot(position.x - reference.x, position.y - reference.y) <= MAX_GRASP_REOBSERVATION_SHIFT;
+}
+
 export async function observeYoloGrasp(view, id, signal, preview, previousPosition, onConfidence) {
   await initializeYolo(signal);
   const capturedAtMs = performance.now();
@@ -98,18 +109,35 @@ export async function observeYoloGrasp(view, id, signal, preview, previousPositi
   const minConfidence = previousPosition ? MIN_REOBSERVATION_CONFIDENCE : MIN_CONFIDENCE;
   const { detections, highestConfidence } = await detectYolo(pixels, id, signal, minConfidence);
   signal.throwIfAborted();
-  onConfidence?.(highestConfidence, minConfidence);
-  const candidates = detections.filter(item => item.id === id && Number.isFinite(item.confidence) && item.confidence >= minConfidence)
-    .map(item => ({ detection: item, pose: measuredPose(frame, item) })).filter(item => item.pose);
+  const candidates = measuredCandidates(frame, detections, id, minConfidence);
   const confirmed = candidates.filter(({ pose }) => pose.confidence >=
     (previousPosition ? CONFIRMED_REOBSERVATION_CONFIDENCE : MIN_CONFIDENCE));
   // Use the lower threshold only to reacquire a previously confirmed target
   // nearby. The grasp still validates the fresh frame and full pose change.
   const eligible = previousPosition && confirmed.length === 0
-    ? candidates.filter(({ pose }) => Math.hypot(pose.position.x - previousPosition.x,
-      pose.position.y - previousPosition.y) <= MAX_GRASP_REOBSERVATION_SHIFT)
+    ? candidates.filter(({ pose }) => isNear(pose.position, previousPosition))
     : confirmed;
-  const selected = eligible.length === 1 ? eligible[0] : null;
+  let selected = eligible.length === 1 ? eligible[0] : null;
+
+  // Budget one extra inference for weak detections. Adjust color only so the
+  // new mask still lines up with the original depth image and calibration.
+  if (eligible.length < 2 && (selected?.pose.confidence ?? 0) < ENHANCE_BELOW_CONFIDENCE &&
+      performance.now() - capturedAtMs < MAX_GRASP_FRAME_AGE_MS / 3) {
+    const enhanced = document.createElement('canvas');
+    enhanced.width = frame.width;
+    enhanced.height = frame.height;
+    const context = enhanced.getContext('2d');
+    context.filter = LOW_CONFIDENCE_FILTER;
+    context.drawImage(canvas, 0, 0);
+    const enhancedPixels = context.getImageData(0, 0, frame.width, frame.height).data;
+    const retry = await detectYolo(enhancedPixels, id, signal, minConfidence);
+    signal.throwIfAborted();
+    const matches = measuredCandidates(frame, retry.detections, id, minConfidence)
+      .filter(({ pose }) => (!previousPosition || isNear(pose.position, previousPosition)) &&
+        (!selected || isNear(pose.position, selected.pose.position)));
+    if (matches.length === 1 && matches[0].pose.confidence > (selected?.pose.confidence ?? 0)) selected = matches[0];
+  }
+  onConfidence?.(selected?.pose.confidence ?? highestConfidence, minConfidence, Boolean(selected));
 
   if (preview) {
     preview.width = frame.width;

@@ -1,4 +1,5 @@
 import { observeYoloGrasp } from '../../src/yolo-grasp.js';
+import { detectYolo } from '../../src/yolo-browser-runtime.js';
 try {
 const image=new Image(); image.src='./yolo-browser-frame.png'; await image.decode();
 const canvas=document.createElement('canvas');canvas.width=640;canvas.height=480;
@@ -18,7 +19,22 @@ const frame={width:640,height:480,rgb,depth,camera,timestamp:1};
 const view={captureCamera:async()=>frame};
 const results={};
 for(const id of ['red','blue','yellow'])results[id]=await observeYoloGrasp(view,id,new AbortController().signal);
+
+ctx.filter='brightness(0.35)';
+ctx.drawImage(image,0,0);
+const dimPixels=ctx.getImageData(0,0,640,480).data;
+const dimRgb=new Uint8Array(dimPixels.length);
+const rowBytes=640*4;
+for(let row=0;row<480;row++){
+ const start=(479-row)*rowBytes;
+ dimRgb.set(dimPixels.subarray(start,start+rowBytes),row*rowBytes);
+}
+const dimView={captureCamera:async()=>({...frame,rgb:dimRgb})};
+const signal=new AbortController().signal;
+const dimBaseline=await detectYolo(dimPixels,'yellow',signal,.35);
+results.dimYellow={baseline:dimBaseline.highestConfidence,pose:await observeYoloGrasp(dimView,'yellow',signal)};
 depth.fill(.68);
 results.flatMarker = await observeYoloGrasp(view, 'red', new AbortController().signal);
+results.dimFlatMarker = await observeYoloGrasp(dimView, 'yellow', signal);
 document.querySelector('#status').textContent=JSON.stringify(results);
 } catch(e) { document.querySelector('#status').textContent='ERROR '+e.stack; }
