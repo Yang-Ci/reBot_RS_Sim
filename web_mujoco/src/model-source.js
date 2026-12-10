@@ -8,6 +8,8 @@ export function parseIncludesAndMeshes(xmlText) {
     const relative = match[1].replaceAll('\\', '/').replace(/^\.\//, '');
     files.add(relative.startsWith('meshes/') ? relative : `meshes/${relative}`);
   }
+  const textureRe = /<texture\b[^>]*\sfile="([^"]+)"/gi;
+  while ((match = textureRe.exec(xmlText))) files.add(match[1].replaceAll('\\', '/').replace(/^\.\//, ''));
   return [...files];
 }
 

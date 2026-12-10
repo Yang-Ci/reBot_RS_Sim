@@ -1,0 +1,282 @@
+<mujoco model="RXP45C_B601_RS_realparts_levelcamera">
+  <compiler angle="radian" meshdir="meshes" />
+  <asset>
+    <mesh name="base_link" file="rail_tea/base_link_clipped.STL" />
+    <mesh name="link1" file="link1.STL" />
+    <mesh name="motor_2_3" file="motor_2_3.STL" />
+    <mesh name="cnc2" file="cnc2.STL" />
+    <mesh name="pla2_black" file="pla2_black.STL" />
+    <mesh name="pla2_green" file="pla2_green.STL" />
+    <mesh name="link2" file="link2.STL" />
+    <mesh name="cnc3" file="cnc3.STL" />
+    <mesh name="motor_4" file="motor_4.STL" />
+    <mesh name="pla3_black" file="pla3_black_without_seeed_badge.STL" />
+    <mesh name="pla3_seeed_wordmark" file="pla3_seeed_badge_with_counters.STL" />
+    <mesh name="pla3_seeed_wordmark_backing" file="pla3_seeed_wordmark_backing.STL" />
+    <mesh name="pla3_green" file="pla3_green.STL" />
+    <mesh name="link3" file="link3.STL" />
+    <mesh name="motor_5" file="motor_5.STL" />
+    <mesh name="cnc4" file="cnc4.STL" />
+    <mesh name="link4" file="link4.STL" />
+    <mesh name="motor_6" file="motor_6.STL" />
+    <mesh name="cnc5" file="cnc5.STL" />
+    <mesh name="pla5_green" file="pla5_green.STL" />
+    <mesh name="link5" file="link5.STL" />
+    <mesh name="link6" file="link6.STL" />
+    <mesh name="pla7_green" file="pla7_green.STL" />
+    <mesh name="cnc7" file="cnc7.STL" />
+    <mesh name="motor_7" file="motor_7.STL" />
+    <mesh name="gripper_end" file="gripper_end.STL" />
+    <mesh name="pla_left" file="pla_left.STL" />
+    <mesh name="cnc_left" file="cnc_left.STL" />
+    <mesh name="pla_right" file="pla_right.STL" />
+    <mesh name="cnc_right" file="cnc_right.STL" />
+    <mesh name="gripper_left_front_collision" file="right_finger_front.stl" />
+    <mesh name="gripper_left_mid_collision" file="right_finger_mid.stl" />
+    <mesh name="gripper_left_rear_collision" file="right_finger_rear.stl" />
+    <mesh name="gripper_left_carriage_collision" file="colored_right_finger_carriage_grey.stl" />
+    <mesh name="gripper_left_stop_collision" file="colored_right_finger_travel_stop_yellow.stl" />
+    <mesh name="gripper_right_front_collision" file="left_finger_front.stl" />
+    <mesh name="gripper_right_mid_collision" file="left_finger_mid.stl" />
+    <mesh name="gripper_right_rear_collision" file="left_finger_rear.stl" />
+    <mesh name="gripper_right_carriage_collision" file="colored_left_finger_carriage_grey.stl" />
+    <mesh name="gripper_right_stop_collision" file="colored_left_finger_travel_stop_yellow.stl" />
+    <material name="rs_base_black_mat" rgba="0.055 0.065 0.060 1" specular="0.50" shininess="0.72" metallic="0.82" roughness="0.20" />
+    <material name="rs_motor_black_mat" rgba="0.045 0.052 0.049 1" specular="0.42" shininess="0.48" metallic="0.48" roughness="0.48" />
+    <material name="rs_pla_black_mat" rgba="0.090 0.106 0.102 1" specular="0.22" shininess="0.24" metallic="0.08" roughness="0.58" />
+    <material name="rs_wordmark_black_mat" rgba="0.010 0.012 0.011 1" specular="0.04" shininess="0.04" metallic="0.00" roughness="0.76" />
+    <material name="rs_anodized_silver_mat" rgba="0.720 0.760 0.730 1" specular="0.72" shininess="0.90" metallic="0.88" roughness="0.18" />
+    <material name="rs_seeed_green_mat" rgba="0.725 0.835 0.118 1" specular="0.22" shininess="0.26" metallic="0.18" roughness="0.34" />
+    <material name="d405_mount_mat" rgba="1.000 0.320 0.020 1" specular="0.20" shininess="0.22" metallic="0.04" roughness="0.64" />
+    <material name="d405_housing_mat" rgba="0.160 0.205 0.225 1" specular="0.42" shininess="0.48" metallic="0.22" roughness="0.38" />
+    <material name="d405_front_mat" rgba="0.025 0.038 0.046 1" specular="0.32" shininess="0.44" metallic="0.12" roughness="0.34" />
+    <material name="d405_lens_mat" rgba="0.020 0.420 0.700 1" specular="0.90" shininess="0.96" metallic="0.10" roughness="0.08" />
+    <mesh name="rxp45c_slider" file="rail_tea/rxp45c_slider_mm.stl" scale="0.001 0.001 0.001" />
+    <mesh name="adapter_v1" file="rail_tea/adapter_preview_v1_mm.stl" scale="0.001 0.001 0.001" />
+    <mesh name="real_rail_profile" file="rail_tea/real_rail_profile.stl" scale=".001 .001 .001" />
+    <mesh name="real_belt" file="rail_tea/real_belt.stl" scale=".001 .001 .001" />
+    <mesh name="real_idler_end" file="rail_tea/real_idler_end.stl" scale=".001 .001 .001" />
+    <mesh name="real_optical_left" file="rail_tea/real_optical_left.stl" scale=".001 .001 .001" />
+    <mesh name="real_optical_right" file="rail_tea/real_optical_right.stl" scale=".001 .001 .001" />
+    <mesh name="real_drive_end_57" file="rail_tea/real_drive_end_57.stl" scale=".001 .001 .001" />
+    <mesh name="real_motor_mount_57" file="rail_tea/real_motor_mount_57.stl" scale=".001 .001 .001" />
+    <mesh name="real_coupling_cover_57" file="rail_tea/real_coupling_cover_57.stl" scale=".001 .001 .001" />
+    <mesh name="real_coupling_57" file="rail_tea/real_coupling_57.stl" scale=".001 .001 .001" />
+    <mesh name="real_stepper_57" file="rail_tea/real_stepper_57.stl" scale=".001 .001 .001" />
+    <mesh name="real_mounting_foot" file="rail_tea/real_mounting_foot.stl" scale=".001 .001 .001" />
+    <texture name="walnut_tex" type="2d" file="meshes/rail_tea/walnut_procedural.png" />
+    <material name="walnut_material" texture="walnut_tex" texrepeat="2 1" texuniform="true" specular=".15" shininess=".15" />
+    <mesh name="gemini305_level_mount" file="rail_tea/D405_305_V1_Level_Centered.stl" scale=".001 .001 .001" />
+    <mesh name="tea_glass_shell" file="rail_tea/tea_glass_shell.stl" />
+    <mesh name="tea_filter_shell" file="rail_tea/tea_filter_shell.stl" />
+    <mesh name="tea_handle_envelope" file="rail_tea/tea_handle_envelope.stl" />
+    <mesh name="tea_handle_metal" file="rail_tea/tea_handle_metal.stl" />
+    <mesh name="tea_handle_upper" file="rail_tea/tea_handle_upper.stl" />
+    <mesh name="tea_handle_lower" file="rail_tea/tea_handle_lower.stl" />
+  </asset>
+  <worldbody>
+    <body name="stage" pos="0 0 0" gravcomp="1">
+      <joint name="rail_slide" type="slide" axis="1 0 0" range="-0.2 0.2" limited="true" damping="35" armature=".05" />
+      <inertial pos="0 0 0" mass="1" diaginertia="0.002 0.002 0.002" />
+      <geom name="actual_slider_visual" type="mesh" mesh="rxp45c_slider" rgba="0.48 0.52 0.55 1" contype="0" conaffinity="0" quat="0 0 0 1" />
+      <geom name="adapter_visual" type="mesh" mesh="adapter_v1" pos="0 0 0.0135" rgba="0.16 0.47 0.75 1" contype="0" conaffinity="0" />
+      <body name="base_link" pos="0 0 0.0155" quat="0.9238795325112867 0 0 0.3826834323650898" gravcomp="1">
+        <inertial pos="0.0000029 -0.0001223 0.0243376" mass="1.1774" fullinertia="0.0013304 0.00213119 0.00275877 0.00000001 0 0" />
+        <geom pos="0 0 0" group="1" contype="0" conaffinity="0" material="rs_base_black_mat" type="mesh" mesh="base_link" />
+        <geom pos="0 0 0" rgba="0 0 0 0" group="3" contype="0" conaffinity="0" type="mesh" mesh="base_link" />
+        <body name="link1" pos="-0.0003428 -0.0009868 0.075" gravcomp="1">
+          <joint name="joint1" type="hinge" axis="0 0 -1" limited="true" range="-2.8 2.8" damping="0.5" frictionloss="0" />
+          <inertial pos="0.0081765 0.0012258 0.033142" mass="0.4655" fullinertia="0.00025207 0.00015464 0.00023416 0 -0.00002832 0" />
+          <geom pos="0 0 0" group="1" contype="0" conaffinity="0" material="rs_anodized_silver_mat" type="mesh" mesh="link1" />
+          <geom pos="0 0 0" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" type="mesh" mesh="link1" />
+          <body name="link2" pos="0.020343 0.027237 0.07" quat="0.7071055 -0.7071081 0 0" gravcomp="1">
+            <joint name="joint2" type="hinge" axis="0 0 1" limited="true" range="-0.2 3.14" damping="0.5" frictionloss="0" />
+            <inertial pos="-0.117864812717456 -0.00342226413942967 -0.0271551938501484" mass="1.552" fullinertia="0.00073374 0.01255987 0.01281387 -0.00000043 0.00000851 0.00000128" />
+            <geom pos="0 0 0" group="1" contype="0" conaffinity="0" material="rs_motor_black_mat" type="mesh" mesh="motor_2_3" />
+            <geom pos="0 0 0" group="1" contype="0" conaffinity="0" material="rs_anodized_silver_mat" type="mesh" mesh="cnc2" />
+            <geom pos="0 0 0" group="1" contype="0" conaffinity="0" material="rs_pla_black_mat" type="mesh" mesh="pla2_black" />
+            <geom pos="0 0 0" group="1" contype="0" conaffinity="0" material="rs_seeed_green_mat" type="mesh" mesh="pla2_green" />
+            <geom pos="0 0 0" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" type="mesh" mesh="link2" />
+            <body name="link3" pos="-0.236 0 0" gravcomp="1">
+              <joint name="joint3" type="hinge" axis="0 0 -1" limited="true" range="-0.2 3.14" damping="0.5" frictionloss="0" />
+              <inertial pos="0.103427154487799 -0.0664137912104635 -0.0271068687716704" mass="1.252" fullinertia="0.00046807 0.00632695 0.00648221 -0.00003456 -0.00004260 0.00000006" />
+              <geom pos="0 0 0" group="1" contype="0" conaffinity="0" material="rs_anodized_silver_mat" type="mesh" mesh="cnc3" />
+              <geom pos="0 0 0" group="1" contype="0" conaffinity="0" material="rs_motor_black_mat" type="mesh" mesh="motor_4" />
+              <geom pos="0 0 0" group="1" contype="0" conaffinity="0" material="rs_pla_black_mat" type="mesh" mesh="pla3_black" />
+              <geom pos="0 0 0" group="1" contype="0" conaffinity="0" material="rs_seeed_green_mat" type="mesh" mesh="pla3_seeed_wordmark" />
+              <geom pos="0 0 0" group="1" contype="0" conaffinity="0" material="rs_wordmark_black_mat" type="mesh" mesh="pla3_seeed_wordmark_backing" />
+              <geom pos="0 0 0" group="1" contype="0" conaffinity="0" material="rs_seeed_green_mat" type="mesh" mesh="pla3_green" />
+              <geom pos="0 0 0" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" type="mesh" mesh="link3" />
+              <body name="link4" pos="0.228 -0.072746 0.0045" gravcomp="1">
+                <joint name="joint4" type="hinge" axis="0 0 -1" limited="true" range="-1.57 1.57" damping="0.5" frictionloss="0" />
+                <inertial pos="0.0475544540775559 -0.0441113470158517 -0.0314111924918381" mass="0.46" fullinertia="0.00045986 0.00075258 0.00066742 0.00024219 -0.0 -0.0" />
+                <geom pos="0 0 0" group="1" contype="0" conaffinity="0" material="rs_motor_black_mat" type="mesh" mesh="motor_5" />
+                <geom pos="0 0 0" group="1" contype="0" conaffinity="0" material="rs_anodized_silver_mat" type="mesh" mesh="cnc4" />
+                <geom pos="0 0 0" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" type="mesh" mesh="link4" />
+                <body name="link5" pos="0.087 -0.048 -0.03075" quat="0.7071055 -0.7071081 0 0" gravcomp="1">
+                  <joint name="joint5" type="hinge" axis="0 0 -1" limited="true" range="-1.57 1.57" damping="0.5" frictionloss="0" />
+                  <inertial pos="0.0114400622356175 4.7907739316217E-06 0.0380487481818926" mass="0.20120457182895" fullinertia="7.34238025911107E-05 5.5153884237714E-05 5.29920095811017E-05 1.35700947009798E-08 -8.58146433770359E-07 -1.32742144977931E-08" />
+                  <geom pos="0 0 0" group="1" contype="0" conaffinity="0" material="rs_motor_black_mat" type="mesh" mesh="motor_6" />
+                  <geom pos="0 0 0" group="1" contype="0" conaffinity="0" material="rs_anodized_silver_mat" type="mesh" mesh="cnc5" />
+                  <geom pos="0 0 0" group="1" contype="0" conaffinity="0" material="rs_seeed_green_mat" type="mesh" mesh="pla5_green" />
+                  <geom pos="0 0 0" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" type="mesh" mesh="link5" />
+                  <body name="link6" pos="0.0365 0 0.048" quat="0.7071055 0 0.7071081 0" gravcomp="1">
+                    <joint name="joint6" type="hinge" axis="0 0 -1" limited="true" range="-3.14 3.14" damping="2.0" frictionloss="0.1" />
+                    <inertial pos="1.80196022567525E-05 2.48334592051007E-08 0.00434805764057547" mass="0.1" fullinertia="4.42273835852359E-06 4.37185522080034E-06 8.54299378942051E-06 3.16758463739482E-12 1.51852818442002E-10 -2.21864017603015E-12" />
+                    <geom pos="0 0 0" group="1" contype="0" conaffinity="0" material="rs_motor_black_mat" type="mesh" mesh="link6" />
+                    <geom pos="0 0 0" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" type="mesh" mesh="link6" />
+                    <body name="gripper_end" pos="0 0 0.16621" quat="-0.0000026 0.7071055 0.0000026 0.7071081" gravcomp="1">
+                      <inertial pos="-0.1127517 0.0001284 -0.0000057" mass="0.65" fullinertia="0.00037354 0.0001583 0.00045353 -0.00000011 0.0000005 0.00000348" />
+                      <geom pos="0 0 0" group="1" contype="0" conaffinity="0" material="rs_seeed_green_mat" type="mesh" mesh="pla7_green" />
+                      <geom pos="0 0 0" group="1" contype="0" conaffinity="0" material="rs_anodized_silver_mat" type="mesh" mesh="cnc7" />
+                      <geom pos="0 0 0" group="1" contype="0" conaffinity="0" material="rs_motor_black_mat" type="mesh" mesh="motor_7" />
+                      <geom name="gripper_palm_collision" pos="0 0 0" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" condim="6" type="mesh" mesh="gripper_end" friction="1.2 0.10 0.02" solref="0.002 1" solimp="0.98 0.995 0.0005" />
+                      <site name="tcp" pos="0 0 0" size="0.01" rgba="1 0 0 0.3" group="2" />
+                      <body name="gripper_coupler" pos="0 0 0" gravcomp="1">
+                        <joint name="joint7" type="slide" axis="0 1 0" limited="true" range="0 0.05" damping="1.0" frictionloss="0.1" />
+                        <inertial pos="0 0 0" mass="0.001" diaginertia="0.000001 0.000001 0.000001" />
+                      </body>
+                      <body name="gripper_left" pos="-0.041939 -0.0000734 0" quat="0.4999982 0.5 -0.5 0.5000018" gravcomp="1">
+                        <joint name="joint_left" type="slide" axis="0 0 1" limited="true" range="0 0.05" damping="5.0" frictionloss="0.5" />
+                        <inertial pos="-0.0021801 0.018709 0.0093219" mass="0.0752" diaginertia="0.0000109878 0.0000095015 0.0000093078" />
+                        <geom pos="0 0 0" group="1" contype="0" conaffinity="0" material="rs_pla_black_mat" type="mesh" mesh="pla_left" />
+                        <geom pos="0 0 0" group="1" contype="0" conaffinity="0" material="rs_anodized_silver_mat" type="mesh" mesh="cnc_left" />
+                        <geom name="gripper_left_front_collision" type="mesh" mesh="gripper_left_front_collision" pos="0 -0.041939 -0.0000734" quat="0.4999982 -0.5 0.5 -0.5000018" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" condim="6" margin="0.00015" friction="1.5 0.04 0.01" solref="0.002 1" solimp="0.98 0.995 0.0005" />
+                        <geom name="gripper_left_mid_collision" type="mesh" mesh="gripper_left_mid_collision" pos="0 -0.041939 -0.0000734" quat="0.4999982 -0.5 0.5 -0.5000018" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" condim="6" margin="0.00015" friction="1.5 0.04 0.01" solref="0.002 1" solimp="0.98 0.995 0.0005" />
+                        <geom name="gripper_left_rear_collision" type="mesh" mesh="gripper_left_rear_collision" pos="0 -0.041939 -0.0000734" quat="0.4999982 -0.5 0.5 -0.5000018" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" condim="6" margin="0.00015" friction="1.5 0.04 0.01" solref="0.002 1" solimp="0.98 0.995 0.0005" />
+                        <geom name="gripper_left_carriage_collision" type="mesh" mesh="gripper_left_carriage_collision" pos="0 -0.041939 -0.0000734" quat="0.4999982 -0.5 0.5 -0.5000018" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" condim="6" friction="1.5 0.04 0.01" solref="0.002 1" solimp="0.98 0.995 0.0005" />
+                        <geom name="gripper_left_stop_collision" type="mesh" mesh="gripper_left_stop_collision" pos="0 -0.041939 -0.0000734" quat="0.4999982 -0.5 0.5 -0.5000018" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" condim="6" friction="1.5 0.04 0.01" solref="0.002 1" solimp="0.98 0.995 0.0005" />
+                      </body>
+                      <body name="gripper_right" pos="-0.041939 0.0000734 0" quat="0.4999982 -0.5 -0.5 -0.5000018" gravcomp="1">
+                        <joint name="joint_right" type="slide" axis="0 0 1" limited="true" range="0 0.05" damping="5.0" frictionloss="0.5" />
+                        <inertial pos="0.0021801 -0.018709 0.0093219" mass="0.0752" diaginertia="0.0000109878 0.0000095015 0.0000093078" />
+                        <geom pos="0 0 0" group="1" contype="0" conaffinity="0" material="rs_pla_black_mat" type="mesh" mesh="pla_right" />
+                        <geom pos="0 0 0" group="1" contype="0" conaffinity="0" material="rs_anodized_silver_mat" type="mesh" mesh="cnc_right" />
+                        <geom name="gripper_right_front_collision" type="mesh" mesh="gripper_right_front_collision" pos="0 0.041939 -0.0000734" quat="0.4999982 0.5 0.5 0.5000018" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" condim="6" margin="0.00015" friction="1.5 0.04 0.01" solref="0.002 1" solimp="0.98 0.995 0.0005" />
+                        <geom name="gripper_right_mid_collision" type="mesh" mesh="gripper_right_mid_collision" pos="0 0.041939 -0.0000734" quat="0.4999982 0.5 0.5 0.5000018" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" condim="6" margin="0.00015" friction="1.5 0.04 0.01" solref="0.002 1" solimp="0.98 0.995 0.0005" />
+                        <geom name="gripper_right_rear_collision" type="mesh" mesh="gripper_right_rear_collision" pos="0 0.041939 -0.0000734" quat="0.4999982 0.5 0.5 0.5000018" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" condim="6" margin="0.00015" friction="1.5 0.04 0.01" solref="0.002 1" solimp="0.98 0.995 0.0005" />
+                        <geom name="gripper_right_carriage_collision" type="mesh" mesh="gripper_right_carriage_collision" pos="0 0.041939 -0.0000734" quat="0.4999982 0.5 0.5 0.5000018" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" condim="6" friction="1.5 0.04 0.01" solref="0.002 1" solimp="0.98 0.995 0.0005" />
+                        <geom name="gripper_right_stop_collision" type="mesh" mesh="gripper_right_stop_collision" pos="0 0.041939 -0.0000734" quat="0.4999982 0.5 0.5 0.5000018" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" condim="6" friction="1.5 0.04 0.01" solref="0.002 1" solimp="0.98 0.995 0.0005" />
+                      </body>
+                      <geom name="gemini305_level_mount" type="mesh" mesh="gemini305_level_mount" pos="-0.0861193231101 -0.000264073608079 -0.000128086809315" quat="0.502384668195 0.507205266179 0.498692788059 0.491587190903" rgba=".05 .05 .06 1" group="1" contype="0" conaffinity="0" />
+                      <geom name="d405_camera_body_approx" type="box" size=".021 .021 .0115" pos="-0.0939753281269 -0.00014604330261 0.0725072886148" quat="0.491587191805 -0.49869278897 0.507205265284 -0.502384667313" rgba=".15 .17 .18 1" group="1" contype="0" conaffinity="0" />
+                      <camera name="wrist_rgb" pos="-0.08247829 -0.00036825 0.0723704" quat="0.49869278897 0.491587191805 -0.502384667313 -0.507205265284" fovy="62.82" />
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <geom name="rail_bolt_-0.0425_-0.0375" type="cylinder" size=".00425 .0025" pos="-0.0425 -0.0375 .0225" rgba=".67 .68 .7 1" contype="0" conaffinity="0" />
+      <geom name="rail_bolt_-0.0425_+0.0375" type="cylinder" size=".00425 .0025" pos="-0.0425 0.0375 .0225" rgba=".67 .68 .7 1" contype="0" conaffinity="0" />
+      <geom name="rail_bolt_+0.0425_-0.0375" type="cylinder" size=".00425 .0025" pos="0.0425 -0.0375 .0225" rgba=".67 .68 .7 1" contype="0" conaffinity="0" />
+      <geom name="rail_bolt_+0.0425_+0.0375" type="cylinder" size=".00425 .0025" pos="0.0425 0.0375 .0225" rgba=".67 .68 .7 1" contype="0" conaffinity="0" />
+      <geom name="arm_bolt_head_0" type="cylinder" size=".0038 .0023" pos="0.048083261120685235 0 .0159" rgba=".6 .62 .64 1" contype="0" conaffinity="0" />
+      <geom name="arm_bolt_head_1" type="cylinder" size=".0038 .0023" pos="-0.048083261120685235 0 .0159" rgba=".6 .62 .64 1" contype="0" conaffinity="0" />
+      <geom name="arm_bolt_head_2" type="cylinder" size=".0038 .0023" pos="0 0.048083261120685235 .0159" rgba=".6 .62 .64 1" contype="0" conaffinity="0" />
+      <geom name="arm_bolt_head_3" type="cylinder" size=".0038 .0023" pos="0 -0.048083261120685235 .0159" rgba=".6 .62 .64 1" contype="0" conaffinity="0" />
+    </body>
+    <light name="worklight" pos="0 -0.7 1.4" dir="0 0.4 -1" diffuse="0.85 0.85 0.85" castshadow="true" />
+    <geom name="real_rail_profile" type="mesh" mesh="real_rail_profile" rgba=".54 .56 .57 1" contype="0" conaffinity="0" />
+    <geom name="real_belt" type="mesh" mesh="real_belt" rgba=".09 .09 .1 1" contype="0" conaffinity="0" />
+    <geom name="real_idler_end" type="mesh" mesh="real_idler_end" rgba=".12 .13 .14 1" contype="0" conaffinity="0" />
+    <geom name="real_optical_left" type="mesh" mesh="real_optical_left" rgba=".12 .12 .13 1" contype="0" conaffinity="0" />
+    <geom name="real_optical_right" type="mesh" mesh="real_optical_right" rgba=".12 .12 .13 1" contype="0" conaffinity="0" />
+    <geom name="real_drive_end_57" type="mesh" mesh="real_drive_end_57" rgba=".12 .13 .14 1" contype="0" conaffinity="0" />
+    <geom name="real_motor_mount_57" type="mesh" mesh="real_motor_mount_57" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+    <geom name="real_coupling_cover_57" type="mesh" mesh="real_coupling_cover_57" rgba=".13 .14 .15 1" contype="0" conaffinity="0" />
+    <geom name="real_coupling_57" type="mesh" mesh="real_coupling_57" rgba=".48 .50 .52 1" contype="0" conaffinity="0" />
+    <geom name="real_stepper_57" type="mesh" mesh="real_stepper_57" rgba=".20 .21 .22 1" contype="0" conaffinity="0" />
+    <geom name="rail_approx_collision" type="box" pos="0 0 -.0214" size=".3125 .0225 .022" rgba="0 0 0 0" group="3" contype="2" conaffinity="1" />
+    <geom name="inferred_mounting_foot_0" type="mesh" mesh="real_mounting_foot" pos="-0.1878344966 .0003768057 .0439659134" quat=".707106781186548 .707106781186548 0 0" rgba=".38 .4 .41 1" contype="0" conaffinity="0" />
+    <geom name="inferred_mounting_foot_1" type="mesh" mesh="real_mounting_foot" pos="0.0921655034 .0003768057 .0439659134" quat=".707106781186548 .707106781186548 0 0" rgba=".38 .4 .41 1" contype="0" conaffinity="0" />
+    <geom name="walnut_tabletop" type="box" pos="0 0 -.0784" size=".9 .45 .015" material="walnut_material" contype="2" conaffinity="1" />
+    <body name="tea_cup" pos=".050 -.330 -.0634">
+      <site name="tea_cup_target" pos="0 0 .046" size=".003" rgba="0 0 0 0" />
+      <geom name="tea_cup_bottom" type="cylinder" pos="0 0 .003" size=".022 .003" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" />
+      <geom name="tea_cup_wall_0" type="capsule" fromto="0.023000 0.000000 .006 0.023000 0.000000 .044" size=".0025" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" />
+      <geom name="tea_cup_wall_1" type="capsule" fromto="0.021249 0.008802 .006 0.021249 0.008802 .044" size=".0025" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" />
+      <geom name="tea_cup_wall_2" type="capsule" fromto="0.016263 0.016263 .006 0.016263 0.016263 .044" size=".0025" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" />
+      <geom name="tea_cup_wall_3" type="capsule" fromto="0.008802 0.021249 .006 0.008802 0.021249 .044" size=".0025" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" />
+      <geom name="tea_cup_wall_4" type="capsule" fromto="0.000000 0.023000 .006 0.000000 0.023000 .044" size=".0025" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" />
+      <geom name="tea_cup_wall_5" type="capsule" fromto="-0.008802 0.021249 .006 -0.008802 0.021249 .044" size=".0025" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" />
+      <geom name="tea_cup_wall_6" type="capsule" fromto="-0.016263 0.016263 .006 -0.016263 0.016263 .044" size=".0025" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" />
+      <geom name="tea_cup_wall_7" type="capsule" fromto="-0.021249 0.008802 .006 -0.021249 0.008802 .044" size=".0025" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" />
+      <geom name="tea_cup_wall_8" type="capsule" fromto="-0.023000 0.000000 .006 -0.023000 0.000000 .044" size=".0025" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" />
+      <geom name="tea_cup_wall_9" type="capsule" fromto="-0.021249 -0.008802 .006 -0.021249 -0.008802 .044" size=".0025" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" />
+      <geom name="tea_cup_wall_10" type="capsule" fromto="-0.016263 -0.016263 .006 -0.016263 -0.016263 .044" size=".0025" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" />
+      <geom name="tea_cup_wall_11" type="capsule" fromto="-0.008802 -0.021249 .006 -0.008802 -0.021249 .044" size=".0025" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" />
+      <geom name="tea_cup_wall_12" type="capsule" fromto="-0.000000 -0.023000 .006 -0.000000 -0.023000 .044" size=".0025" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" />
+      <geom name="tea_cup_wall_13" type="capsule" fromto="0.008802 -0.021249 .006 0.008802 -0.021249 .044" size=".0025" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" />
+      <geom name="tea_cup_wall_14" type="capsule" fromto="0.016263 -0.016263 .006 0.016263 -0.016263 .044" size=".0025" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" />
+      <geom name="tea_cup_wall_15" type="capsule" fromto="0.021249 -0.008802 .006 0.021249 -0.008802 .044" size=".0025" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" />
+    </body>
+    <body name="tea_pot" pos=".16 -.24 -.0624">
+      <freejoint name="tea_pot_free" />
+      <inertial pos=".025 0 .055" mass=".40" diaginertia=".00075 .0015 .0015" />
+      <!-- The pouring lip points forward (-Y), across the handle axis, as in the reference photo. -->
+      <site name="tea_spout" pos="0 -.074 .105" size=".003" rgba="0 0 0 0" />
+      <geom name="tea_spout_left" type="capsule" fromto="-.017 -.056 .108 0 -.074 .105" size=".0015" rgba=".65 .78 .80 .72" group="1" contype="0" conaffinity="0" />
+      <geom name="tea_spout_right" type="capsule" fromto=".017 -.056 .108 0 -.074 .105" size=".0015" rgba=".65 .78 .80 .72" group="1" contype="0" conaffinity="0" />
+      <geom name="glass_visual" type="mesh" mesh="tea_glass_shell" rgba=".65 .78 .80 .28" group="1" contype="0" conaffinity="0" />
+      <geom name="filter_visual" type="mesh" mesh="tea_filter_shell" rgba=".27 .29 .30 .9" group="1" contype="0" conaffinity="0" />
+      <geom name="lid_visual" type="ellipsoid" pos="0 0 .1115" size=".059 .059 .0045" rgba=".035 .036 .037 1" group="1" contype="0" conaffinity="0" />
+      <geom name="lid_ring_visual" type="cylinder" pos="0 0 .108" size=".061 .0015" rgba=".12 .13 .14 1" group="1" contype="0" conaffinity="0" />
+      <geom name="handle_collision" type="mesh" mesh="tea_handle_envelope" rgba="0 0 0 0" group="3" friction="1 .02 .002" contype="1" conaffinity="1" mass="0" />
+      <geom name="handle_metal_visual" type="mesh" mesh="tea_handle_metal" rgba=".44 .45 .46 1" group="1" contype="0" conaffinity="0" />
+      <geom name="handle_silicone_upper" type="mesh" mesh="tea_handle_upper" rgba=".025 .027 .028 1" group="1" contype="0" conaffinity="0" />
+      <geom name="handle_silicone_lower" type="mesh" mesh="tea_handle_lower" rgba=".025 .027 .028 1" group="1" contype="0" conaffinity="0" />
+      <geom name="handle_support" type="capsule" fromto=".044 0 .058 .053 0 .081" size=".0025" rgba=".38 .39 .4 1" contype="1" conaffinity="1" mass="0" />
+      <geom name="glass_bottom_contact" type="cylinder" pos="0 0 .0025" size=".043 .0025" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" mass="0" friction=".8 .01 .001" />
+      <geom name="glass_wall_contact_0_0" type="capsule" fromto="0.05 0.0 0.014 0.043 0.0 0.068" size=".0018" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" mass="0" friction=".8 .01 .001" />
+      <geom name="glass_wall_contact_0_1" type="capsule" fromto="0.043 0.0 0.068 0.061 0.0 0.106" size=".0018" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" mass="0" friction=".8 .01 .001" />
+      <geom name="glass_wall_contact_1_0" type="capsule" fromto="0.04330127018922194 0.024999999999999998 0.014 0.03723909236273086 0.021499999999999995 0.068" size=".0018" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" mass="0" friction=".8 .01 .001" />
+      <geom name="glass_wall_contact_1_1" type="capsule" fromto="0.03723909236273086 0.021499999999999995 0.068 0.05282754963085076 0.030499999999999996 0.106" size=".0018" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" mass="0" friction=".8 .01 .001" />
+      <geom name="glass_wall_contact_2_0" type="capsule" fromto="0.02500000000000001 0.04330127018922193 0.014 0.021500000000000002 0.037239092362730854 0.068" size=".0018" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" mass="0" friction=".8 .01 .001" />
+      <geom name="glass_wall_contact_2_1" type="capsule" fromto="0.021500000000000002 0.037239092362730854 0.068 0.030500000000000006 0.052827549630850755 0.106" size=".0018" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" mass="0" friction=".8 .01 .001" />
+      <geom name="glass_wall_contact_3_0" type="capsule" fromto="3.061616997868383e-18 0.05 0.014 2.6329906181668093e-18 0.043 0.068" size=".0018" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" mass="0" friction=".8 .01 .001" />
+      <geom name="glass_wall_contact_3_1" type="capsule" fromto="2.6329906181668093e-18 0.043 0.068 3.7351727373994275e-18 0.061 0.106" size=".0018" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" mass="0" friction=".8 .01 .001" />
+      <geom name="glass_wall_contact_4_0" type="capsule" fromto="-0.02499999999999999 0.04330127018922194 0.014 -0.021499999999999988 0.03723909236273086 0.068" size=".0018" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" mass="0" friction=".8 .01 .001" />
+      <geom name="glass_wall_contact_4_1" type="capsule" fromto="-0.021499999999999988 0.03723909236273086 0.068 -0.030499999999999985 0.05282754963085076 0.106" size=".0018" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" mass="0" friction=".8 .01 .001" />
+      <geom name="glass_wall_contact_5_0" type="capsule" fromto="-0.04330127018922194 0.024999999999999998 0.014 -0.03723909236273086 0.021499999999999995 0.068" size=".0018" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" mass="0" friction=".8 .01 .001" />
+      <geom name="glass_wall_contact_5_1" type="capsule" fromto="-0.03723909236273086 0.021499999999999995 0.068 -0.05282754963085076 0.030499999999999996 0.106" size=".0018" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" mass="0" friction=".8 .01 .001" />
+      <geom name="glass_wall_contact_6_0" type="capsule" fromto="-0.05 6.123233995736766e-18 0.014 -0.043 5.265981236333619e-18 0.068" size=".0018" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" mass="0" friction=".8 .01 .001" />
+      <geom name="glass_wall_contact_6_1" type="capsule" fromto="-0.043 5.265981236333619e-18 0.068 -0.061 7.470345474798855e-18 0.106" size=".0018" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" mass="0" friction=".8 .01 .001" />
+      <geom name="glass_wall_contact_7_0" type="capsule" fromto="-0.043301270189221946 -0.024999999999999988 0.014 -0.03723909236273087 -0.021499999999999988 0.068" size=".0018" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" mass="0" friction=".8 .01 .001" />
+      <geom name="glass_wall_contact_7_1" type="capsule" fromto="-0.03723909236273087 -0.021499999999999988 0.068 -0.05282754963085077 -0.030499999999999982 0.106" size=".0018" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" mass="0" friction=".8 .01 .001" />
+      <geom name="glass_wall_contact_8_0" type="capsule" fromto="-0.025000000000000022 -0.04330127018922192 0.014 -0.02150000000000002 -0.03723909236273085 0.068" size=".0018" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" mass="0" friction=".8 .01 .001" />
+      <geom name="glass_wall_contact_8_1" type="capsule" fromto="-0.02150000000000002 -0.03723909236273085 0.068 -0.030500000000000027 -0.05282754963085074 0.106" size=".0018" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" mass="0" friction=".8 .01 .001" />
+      <geom name="glass_wall_contact_9_0" type="capsule" fromto="-9.184850993605149e-18 -0.05 0.014 -7.898971854500428e-18 -0.043 0.068" size=".0018" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" mass="0" friction=".8 .01 .001" />
+      <geom name="glass_wall_contact_9_1" type="capsule" fromto="-7.898971854500428e-18 -0.043 0.068 -1.120551821219828e-17 -0.061 0.106" size=".0018" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" mass="0" friction=".8 .01 .001" />
+      <geom name="glass_wall_contact_10_0" type="capsule" fromto="0.02500000000000001 -0.04330127018922193 0.014 0.021500000000000002 -0.037239092362730854 0.068" size=".0018" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" mass="0" friction=".8 .01 .001" />
+      <geom name="glass_wall_contact_10_1" type="capsule" fromto="0.021500000000000002 -0.037239092362730854 0.068 0.030500000000000006 -0.052827549630850755 0.106" size=".0018" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" mass="0" friction=".8 .01 .001" />
+      <geom name="glass_wall_contact_11_0" type="capsule" fromto="0.04330127018922192 -0.025000000000000022 0.014 0.03723909236273085 -0.02150000000000002 0.068" size=".0018" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" mass="0" friction=".8 .01 .001" />
+      <geom name="glass_wall_contact_11_1" type="capsule" fromto="0.03723909236273085 -0.02150000000000002 0.068 0.05282754963085074 -0.030500000000000027 0.106" size=".0018" rgba="0 0 0 0" group="3" contype="1" conaffinity="1" mass="0" friction=".8 .01 .001" />
+    </body>
+  </worldbody>
+  <equality>
+    <weld name="tea_grasp" body1="gripper_end" body2="tea_pot" active="false" solref="0.02 1" />
+    <joint joint1="joint7" joint2="joint_left" polycoef="0 1 0 0 0" solref="0.001 1" solimp="0.99 0.99 0.001" />
+    <joint joint1="joint7" joint2="joint_right" polycoef="0 1 0 0 0" solref="0.001 1" solimp="0.99 0.99 0.001" />
+  </equality>
+  <contact>
+    <exclude body1="gripper_left" body2="gripper_right" />
+  </contact>
+  <actuator>
+    <position name="rail_position" joint="rail_slide" kp="1800" kv="120" ctrllimited="true" ctrlrange="-0.2 0.2" forcelimited="true" forcerange="-250 250" />
+    <position name="joint1_position" joint="joint1" kp="120" kv="15" ctrllimited="true" ctrlrange="-2.8 2.8" forcelimited="true" forcerange="-36 36" />
+    <position name="joint2_position" joint="joint2" kp="120" kv="18" ctrllimited="true" ctrlrange="-0.2 3.14" forcelimited="true" forcerange="-36 36" />
+    <position name="joint3_position" joint="joint3" kp="100" kv="16" ctrllimited="true" ctrlrange="-0.2 3.14" forcelimited="true" forcerange="-36 36" />
+    <position name="joint4_position" joint="joint4" kp="40" kv="8" ctrllimited="true" ctrlrange="-1.57 1.57" forcelimited="true" forcerange="-14 14" />
+    <position name="joint5_position" joint="joint5" kp="30" kv="6" ctrllimited="true" ctrlrange="-1.57 1.57" forcelimited="true" forcerange="-14 14" />
+    <position name="joint6_position" joint="joint6" kp="25" kv="5" ctrllimited="true" ctrlrange="-3.14 3.14" forcelimited="true" forcerange="-14 14" />
+    <position name="gripper_position" joint="joint7" kp="250" kv="25" ctrllimited="true" ctrlrange="0 .05" forcelimited="true" forcerange="-100 100" />
+  </actuator>
+  <visual>
+    <global offwidth="1280" offheight="900" />
+    <quality shadowsize="2048" />
+  </visual>
+  <option timestep="0.002" integrator="implicitfast" gravity="0 0 -9.81" />
+</mujoco>

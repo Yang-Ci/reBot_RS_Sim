@@ -22,7 +22,7 @@ document.body.innerHTML = `
       <span class="dual-live"><i></i> MuJoCo 仿真</span>
       <div class="dual-header-actions">
         <label class="dual-sr" for="dual-variant">产品配置</label>
-        <select id="dual-variant"><option value="pingpong">机械臂颠乒乓球</option><option value="dual" selected>双臂 · 家居桌面</option><option value="arm">标准机械臂</option><option value="agv">AGV 底盘款</option><option value="agv-campus">AGV · 园区街区</option></select>
+        <select id="dual-variant"><option value="pingpong">机械臂颠乒乓球</option><option value="dual" selected>双臂 · 家居桌面</option><option value="rail-tea">轨道倒茶</option><option value="stack">叠叠乐</option><option value="arm">标准机械臂</option><option value="agv">AGV 底盘款</option><option value="agv-campus">AGV · 园区街区</option></select>
         <button id="dual-reset" disabled title="复位场景（R）">↻ <span>复位</span></button>
       </div>
     </header>

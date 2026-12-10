@@ -8,6 +8,7 @@ import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUnifo
 import { createLabProp, disposeLabProp } from './lab-props-view.js';
 import { createHomeProp, createHomeEnvironmentTexture, createWoodTexture } from './home-props-view.js';
 import { createCoffeeVisuals } from './coffee-view.js';
+import { createRailTeaVisuals } from './rail-tea-view.js';
 import { createCampusGroundGeometry } from './campus-ground.js';
 import { resolveExplosionLayout } from './explosion-layout.js';
 import {
@@ -395,13 +396,14 @@ export function createSceneView(host, options = {}) {
   const campus = options.environment === 'campus';
   const home = options.environment === 'home';
   const coffeeVisuals = home ? createCoffeeVisuals(scene) : null;
-  const homeWood = home ? createWoodTexture() : null;
+  const railTeaVisuals = options.environment === 'rail' ? createRailTeaVisuals(scene) : null;
+  const homeWood = home || options.environment === 'rail' ? createWoodTexture() : null;
   const homeFloor = home ? createWoodTexture(true) : null;
   let campusEnvironment = null;
   const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   const backdropTexture = createBackdropTexture();
   scene.background = backdropTexture;
-  if (home) scene.background = new THREE.Color(0xe6e3d9);
+  if (home || options.environment === 'rail') scene.background = new THREE.Color(0xe6e3d9);
   if (campus) {
     scene.background = new THREE.Color(0xc6d9dc);
     scene.fog = new THREE.Fog(0xc6d9dc, 45, 100);
@@ -880,7 +882,7 @@ export function createSceneView(host, options = {}) {
         });
       } else {
         material = geomMaterial(model, i, materialProps);
-        if (home && /^(tabletop|leg_|table_apron)/.test(geomName)) {
+        if ((home && /^(tabletop|leg_|table_apron)/.test(geomName)) || (options.environment === 'rail' && geomName === 'walnut_tabletop')) {
           material.map = homeWood;
           material.color.set(0xffffff);
           material.roughness = .85;
@@ -1765,6 +1767,7 @@ export function createSceneView(host, options = {}) {
   resize();
 
   return {
+    setRailTeaState(state) { railTeaVisuals?.update(state); },
     setCoffeeState(state) {
       if (!coffeeVisuals) return;
       coffeeVisuals.update(state);
@@ -1880,6 +1883,7 @@ export function createSceneView(host, options = {}) {
     dispose() {
       viewDisposed=true;
       coffeeVisuals?.dispose();
+      railTeaVisuals?.dispose();
       campusEnvironment?.dispose();
       observer.disconnect();
       renderer.domElement.removeEventListener('pointerdown', onPickPointerDown);

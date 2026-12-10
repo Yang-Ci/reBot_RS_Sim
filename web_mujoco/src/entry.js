@@ -1,5 +1,6 @@
 const sceneLoaders = new Map([
   ['pingpong', () => import('./pingpong/main.js')],
+  ['rail-tea', () => import('./rail-main.js')],
   ['dual', () => import('./dual-main.js')]
 ]);
 const variant = new URLSearchParams(window.location.search).get('variant');

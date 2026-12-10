@@ -258,6 +258,8 @@
   "part.desc.link": "関節間で運動と荷重を伝達するリンク部品です。",
   "part.desc.component": "{body} に属する機械部品です。",
   "part.desc.camera": "30°下向きマウントでエンドエフェクタと共に動く RealSense D405 手首視覚部品です。",
+  "variant.railTea": "スライドレールでお茶を注ぐ",
+  "variant.stack": "ブロック積み",
   "variant.pingpong": "卓球リフティング",
   "pingpong.openOriginal": "元のサイトを開く ↗"
 }

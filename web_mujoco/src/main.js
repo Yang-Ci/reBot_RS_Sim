@@ -1132,6 +1132,7 @@ async function main() {
   setStatus(t(modelVariant.hasAgv ? 'status.agvReady' : 'status.ready', { n: files.length }));
   readyCount = files.length;
   finishLoading();
+  if (modelVariant.id === 'stack' && prepareGrasp()) graspDemo.startStack();
 
   let lastTelemetryAt = -Infinity;
   let animationFrameId = 0;

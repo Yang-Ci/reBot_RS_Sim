@@ -37,7 +37,8 @@
     "test:yolo-browser": "node scripts/test-yolo-browser.mjs",
     "test:yolo-preload": "node scripts/test-yolo-preload.mjs",
     "test:yolo-cache": "node scripts/test-yolo-model-cache.mjs",
-    "benchmark:yolo-cache": "node scripts/benchmark-yolo-cache.mjs"
+    "benchmark:yolo-cache": "node scripts/benchmark-yolo-cache.mjs",
+    "test:rail": "node scripts/test-rail-tea.mjs"
   },
   "dependencies": {
     "@mujoco/mujoco": "^3.12.0",

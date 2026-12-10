@@ -3,7 +3,7 @@ const productOrigin = 'https://279070161-sketch.github.io';
 window.addEventListener('message', async event => {
   if (event.origin !== productOrigin || event.source !== window.parent) return;
   if (event.data?.type === 'rebot:reset') {
-    const button = document.querySelector('#pingpong-reset, #dual-reset, #reset');
+    const button = document.querySelector('#pingpong-reset, #dual-reset, #rail-reset, #reset');
     if (button && !button.disabled) button.click();
     else window.location.reload();
   }

@@ -1,5 +1,17 @@
 import { CAMPUS_LAYOUT } from './campus-layout.js';
 
+const standardArm = Object.freeze({
+  id: 'arm',
+  sceneXml: 'rs_grasp_scene.xml',
+  labelKey: 'variant.arm',
+  hasAgv: false,
+  view: Object.freeze({
+    position: [0.85, -0.95, 0.62],
+    target: [0.28, 0, 0.16],
+    far: 20
+  })
+});
+
 export const MODEL_VARIANTS = Object.freeze({
   pingpong: Object.freeze({
     id: 'pingpong',
@@ -35,17 +47,15 @@ export const MODEL_VARIANTS = Object.freeze({
       far: 20
     })
   }),
-  arm: Object.freeze({
-    id: 'arm',
-    sceneXml: 'rs_grasp_scene.xml',
-    labelKey: 'variant.arm',
+  'rail-tea': Object.freeze({
+    id: 'rail-tea',
+    sceneXml: 'rs_rail_tea_scene.xml',
+    labelKey: 'variant.railTea',
     hasAgv: false,
-    view: Object.freeze({
-      position: [0.85, -0.95, 0.62],
-      target: [0.28, 0, 0.16],
-      far: 20
-    })
+    view: Object.freeze({ environment: 'rail', position: [-.85, -1, .68], target: [.08, -.12, .06], near: .02, far: 20 })
   }),
+  stack: Object.freeze({ ...standardArm, id: 'stack', labelKey: 'variant.stack' }),
+  arm: standardArm,
   agv: Object.freeze({
     id: 'agv',
     sceneXml: 'rs_agv_scene.xml',
