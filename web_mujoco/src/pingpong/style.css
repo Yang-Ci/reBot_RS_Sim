@@ -1,36 +1,53 @@
 .pingpong-page {
+  --ink: #181a1b;
+  --paper: #fffdf7;
+  --studio: #ede8dc;
+  --accent: #ff6b2b;
   height: 100vh;
   height: 100dvh;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
+  background: var(--studio);
+  color: var(--ink);
+  color-scheme: light;
+  font-family: "Space Grotesk", "Noto Sans SC", "PingFang SC", system-ui, sans-serif;
 }
 .pingpong-nav {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
-  padding: 6px clamp(10px, 2vw, 24px);
-  background: #f5f1e7;
-  border-bottom: 1px solid #bab6ab;
-  color: #292923;
-  color-scheme: light;
+  gap: 8px;
+  padding: 8px clamp(10px, 2vw, 20px);
+  border-bottom: 2px solid var(--ink);
+  background: var(--studio);
   font-size: 13px;
 }
-.pingpong-nav a { color: inherit; }
-.pingpong-brand { margin-right: auto; font-weight: 700; text-decoration: none; }
-.pingpong-nav button,
-.pingpong-nav select {
-  max-width: 39vw;
-  min-width: 0;
-  padding: 5px;
+.pingpong-nav a { color: inherit; text-decoration: none; }
+.pingpong-brand { margin-right: auto; font-size: 17px; font-weight: 800; }
+.pingpong-nav :is(select, button, #pingpong-original) {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 32px;
+  max-width: 100%;
+  padding: 4px 10px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
   font: inherit;
-  background: #fffdf6;
-  border: 1px solid #aaa69b;
-  border-radius: 5px;
-  color: inherit;
+  font-weight: 700;
+  cursor: pointer;
 }
-.pingpong-sandbox { display: block; width: 100%; height: 100%; border: 0; background: #ede8dc; }
-
-.pingpong-nav button { cursor: pointer; }
+.pingpong-nav :is(select, button, #pingpong-original):hover { background: #f5efe2; }
+.pingpong-nav :is(button, #pingpong-original):active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+.pingpong-nav :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.pingpong-sandbox { display: block; width: 100%; height: 100%; border: 0; }
 @media (max-width: 440px) {
-  .pingpong-nav { gap: 6px; }
+  .pingpong-nav { gap: 6px; padding: 6px 8px; font-size: 12px; }
+  .pingpong-nav :is(select, button, #pingpong-original) { padding-inline: 6px; }
 }
