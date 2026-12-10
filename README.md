@@ -37,6 +37,7 @@ Open the URL printed in the terminal, usually [http://127.0.0.1:5173](http://127
 | Configuration | Entry point | Scene |
 | --- | --- | --- |
 | Standard arm (default) | `/?variant=arm` | `rs_grasp_scene.xml`, including the workbench and graspable objects |
+| Ping-pong bounce | `/?variant=pingpong` | Embedded [Welt-Liu single-ball sandbox](https://welt-liu.github.io/rebot-b601-pingpong/) with ball placement, camera presets and reset. Requires internet access. |
 | Dual-arm home tabletop | `/?variant=dual` | `rs_dual_tabletop_scene.xml`, with two reBots, a wooden table, a tray, a basket and four sortable objects |
 | AGV base | `/?variant=agv` | `rs_agv_scene.xml`, including the mobile base and laboratory |
 | AGV campus streets | `/?variant=agv-campus` | `rs_agv_campus_scene.xml`, with three apartment buildings, a junction and service bays |

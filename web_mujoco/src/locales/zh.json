@@ -257,5 +257,7 @@
   "part.desc.base": "机械臂的固定基础，承载上方关节链。",
   "part.desc.link": "关节链中的承载连杆，负责传递运动和载荷。",
   "part.desc.component": "属于 {body} 的机械组件。",
-  "part.desc.camera": "RealSense D405 腕部视觉组件，采用 30° 向下支架并随末端执行器运动。"
+  "part.desc.camera": "RealSense D405 腕部视觉组件，采用 30° 向下支架并随末端执行器运动。",
+  "variant.pingpong": "机械臂颠乒乓球",
+  "pingpong.openOriginal": "打开原站 ↗"
 }

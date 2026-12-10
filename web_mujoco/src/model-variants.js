@@ -1,6 +1,12 @@
 import { CAMPUS_LAYOUT } from './campus-layout.js';
 
 export const MODEL_VARIANTS = Object.freeze({
+  pingpong: Object.freeze({
+    id: 'pingpong',
+    embedUrl: 'https://welt-liu.github.io/rebot-b601-pingpong/',
+    labelKey: 'variant.pingpong',
+    hasAgv: false
+  }),
   dual: Object.freeze({
     id: 'dual',
     sceneXml: 'rs_dual_tabletop_scene.xml',

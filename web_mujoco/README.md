@@ -1,13 +1,16 @@
 # Web MuJoCo
 
-纯网页 MuJoCo WASM 演示：用官方 `@mujoco/mujoco` 在浏览器里提供四种产品配置：
+纯网页 MuJoCo WASM 演示：用官方 `@mujoco/mujoco` 在浏览器里提供以下产品配置：
 
 - 标准机械臂（默认）：`rs_grasp_scene.xml`
+- 机械臂颠乒乓球：内嵌 Welt-Liu 的 B601-RS 单球颠球沙盒。
 - 双臂家居桌面：`rs_dual_tabletop_scene.xml`，两只 B601-RS、完整餐厨角、六件桌面物品，支持杯勺协作和分类整理。
 - AGV 底盘款：`rs_agv_scene.xml`
 - AGV 园区街区：`rs_agv_campus_scene.xml`，三栋居民楼、十字路口和充电 / 配送区域。
 
 页面顶部可直接切换配置，也可用 `?variant=arm` 或 `?variant=agv` 指定。不启动 ROS、不连真机。
+
+打开 `?variant=pingpong` 后，点击圆圈或“放球”开始，使用“侧视”或“俯视”观察击球，也可以点击“重置”重新开始。顶部菜单可切回其他场景。此场景由原站在线提供，需联网加载。[Welt-Liu 颠球沙盒](https://welt-liu.github.io/rebot-b601-pingpong/)
 
 双臂场景使用 [`?variant=dual`](http://127.0.0.1:5173/?variant=dual)。默认“杯勺协作”：
 左臂夹住杯柄抬起杯子，右臂从上方垂直夹住两个支撑块之间的勺柄中段，

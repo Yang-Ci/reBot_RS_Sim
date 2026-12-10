@@ -37,6 +37,7 @@ npm run dev
 | 配置 | 入口 | 场景 |
 | --- | --- | --- |
 | 标准机械臂（默认） | `/?variant=arm` | `rs_grasp_scene.xml`，包含工作台和抓取物体 |
+| 机械臂颠乒乓球 | `/?variant=pingpong` | 嵌入 [Welt-Liu 单球颠球沙盒](https://welt-liu.github.io/rebot-b601-pingpong/)，支持放球、视角切换和重置，需联网 |
 | 双臂家居桌面 | `/?variant=dual` | `rs_dual_tabletop_scene.xml`，双 reBot、木桌、托盘、收纳篮和物品整理 |
 | AGV 底盘款 | `/?variant=agv` | `rs_agv_scene.xml`，包含移动底盘和实验室 |
 | AGV 园区街区 | `/?variant=agv-campus` | `rs_agv_campus_scene.xml`，包含三栋居民楼、十字路口和服务区域 |

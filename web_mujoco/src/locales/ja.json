@@ -257,5 +257,7 @@
   "part.desc.base": "関節チェーン全体を支持する固定基礎です。",
   "part.desc.link": "関節間で運動と荷重を伝達するリンク部品です。",
   "part.desc.component": "{body} に属する機械部品です。",
-  "part.desc.camera": "30°下向きマウントでエンドエフェクタと共に動く RealSense D405 手首視覚部品です。"
+  "part.desc.camera": "30°下向きマウントでエンドエフェクタと共に動く RealSense D405 手首視覚部品です。",
+  "variant.pingpong": "卓球リフティング",
+  "pingpong.openOriginal": "元のサイトを開く ↗"
 }

@@ -116,6 +116,7 @@ if (startYoloGraspEl) startYoloGraspEl.hidden = !yoloEnabled;
 const navigationLayout = modelVariant.navigation || { bounds: AGV_NAV_BOUNDS, obstacles: LAB_NAV_OBSTACLES };
 document.documentElement.dataset.modelVariant = modelVariant.id;
 if (modelVariantEl) {
+  modelVariantEl.disabled = false;
   modelVariantEl.value = modelVariant.id;
   modelVariantEl.addEventListener('change', () => switchModelVariant(modelVariantEl.value));
 }

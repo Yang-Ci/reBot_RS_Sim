@@ -257,5 +257,7 @@
   "part.desc.base": "The fixed foundation supporting the arm's joint chain.",
   "part.desc.link": "A load-bearing link that transfers motion through the joint chain.",
   "part.desc.component": "A mechanical component belonging to {body}.",
-  "part.desc.camera": "A RealSense D405 eye-in-hand component on a 30-degree downward mount that follows the end effector."
+  "part.desc.camera": "A RealSense D405 eye-in-hand component on a 30-degree downward mount that follows the end effector.",
+  "variant.pingpong": "Ping-pong bounce",
+  "pingpong.openOriginal": "Open original ↗"
 }
