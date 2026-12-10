@@ -4,4 +4,6 @@ const sceneLoaders = new Map([
 ]);
 const variant = new URLSearchParams(window.location.search).get('variant');
 const loadScene = sceneLoaders.get(variant) ?? (() => import('./main.js'));
-void loadScene();
+void loadScene().then(() => {
+  if (window.parent !== window) void import('./product-embed.js');
+});

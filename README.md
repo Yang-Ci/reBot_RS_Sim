@@ -10,7 +10,7 @@ Start with the web demo to explore manipulation and mobile-base control. Use the
 
 Experience the reBot Arm B601-RS MuJoCo digital twin directly in your browser — no installation required. Switch between the standard arm and AGV configurations, control joints and TCP, view the overhead and D405 wrist cameras, and run the automated put-away and stacking demos. The initial model download may take a moment; Chrome or Edge is recommended.
 
-[**▶ Launch the reBot Arm Interactive Demo**](https://seeed-projects.github.io/reBot_RS_Sim/)
+[**▶ Launch the reBot Arm Interactive Demo**](https://yang-ci.github.io/reBot_RS_Sim/)
 
 ## Features
 

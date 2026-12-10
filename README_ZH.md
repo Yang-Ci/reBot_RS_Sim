@@ -10,7 +10,7 @@ B601-RS 机械臂与四轮 AGV 的仿真项目，提供浏览器 MuJoCo 演示�
 
 直接在浏览器中体验 reBot Arm B601-RS MuJoCo 数字孪生，无需安装。你可以切换标准机械臂与 AGV 配置，控制关节和 TCP，查看全局俯视与 D405 腕部相机，并运行自动收纳和堆叠演示。首次下载模型可能需要一些时间，推荐使用 Chrome 或 Edge。
 
-[**▶ 启动 reBot Arm 交互演示**](https://seeed-projects.github.io/reBot_RS_Sim/)
+[**▶ 启动 reBot Arm 交互演示**](https://yang-ci.github.io/reBot_RS_Sim/)
 
 ## 功能
 

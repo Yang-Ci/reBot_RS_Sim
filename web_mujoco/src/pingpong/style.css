@@ -17,8 +17,9 @@
 }
 .pingpong-nav a { color: inherit; }
 .pingpong-brand { margin-right: auto; font-weight: 700; text-decoration: none; }
+.pingpong-nav button,
 .pingpong-nav select {
-  max-width: 47vw;
+  max-width: 39vw;
   min-width: 0;
   padding: 5px;
   font: inherit;
@@ -28,3 +29,8 @@
   color: inherit;
 }
 .pingpong-sandbox { display: block; width: 100%; height: 100%; border: 0; background: #ede8dc; }
+
+.pingpong-nav button { cursor: pointer; }
+@media (max-width: 440px) {
+  .pingpong-nav { gap: 6px; }
+}
