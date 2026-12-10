@@ -5,7 +5,7 @@
 - 标准机械臂（默认）：`rs_grasp_scene.xml`
 - 机械臂颠乒乓球：内嵌 Welt-Liu 的 B601-RS 单球颠球沙盒。
 - 双臂家居桌面：`rs_dual_tabletop_scene.xml`，两只 B601-RS、完整餐厨角、六件桌面物品，支持杯勺协作和分类整理。
-- 叠叠乐：打开 `?variant=stack` 即可在原版标准机械臂工作台观看自动堆叠，复位后可再次点击“叠叠乐”。
+- 叠叠乐：打开 `?variant=stack` 即可打开产品页最初的素色背景叠叠乐。手机体验会自动开始，画面下方可开始、暂停和复位。
 - 滑轨茶桌：`rs_rail_tea_scene.xml`，RXP45C 滑轨、B601-RS、胡桃木桌面和带长柄茶壶。
 - AGV 底盘款：`rs_agv_scene.xml`
 - AGV 园区街区：`rs_agv_campus_scene.xml`，三栋居民楼、十字路口和充电 / 配送区域。

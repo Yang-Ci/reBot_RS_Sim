@@ -259,6 +259,8 @@
   "part.desc.component": "A mechanical component belonging to {body}.",
   "part.desc.camera": "A RealSense D405 eye-in-hand component on a 30-degree downward mount that follows the end effector.",
   "variant.railTea": "Rail tea pouring",
+  "demo.start": "Start",
+  "demo.pause": "Pause",
   "variant.stack": "Block stacking",
   "variant.pingpong": "Ping-pong bounce",
   "pingpong.openOriginal": "Open original ↗"

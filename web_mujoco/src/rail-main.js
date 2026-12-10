@@ -1,4 +1,5 @@
 import './dual-style.css';
+import { createMobileControls } from './mobile-controls.js';
 import './rail-style.css';
 import { loadMujocoModule, loadRsScene } from './load-model.js';
 import { createSceneView } from './scene-view.js';
@@ -22,6 +23,17 @@ document.body.innerHTML = `<main class="dual-app">
   <div class="dual-loading" id="rail-loading" role="status"><div class="dual-spinner"></div><strong>正在准备滑轨茶桌</strong><p id="rail-loading-text">加载 MuJoCo 与场景模型…</p></div>
 </main>`;
 const $ = id => document.getElementById(id);
+const mobileControls = document.documentElement.classList.contains('demo-mobile') ? createMobileControls({
+  start() {
+    if (simulation.state().paused) $('rail-pause').click();
+    else {
+      if ($('rail-start').disabled) reset();
+      $('rail-start').click();
+    }
+  },
+  pause() { if (!simulation.state().paused) $('rail-pause').click(); },
+  reset
+}) : null;
 const controls = [
   ['滑轨', -.2, .2, .001, 'm'], ['J1', -2.8, 2.8, .01, 'rad'], ['J2', 0, 3.14, .01, 'rad'],
   ['J3', 0, 3.14, .01, 'rad'], ['J4', -1.57, 1.57, .01, 'rad'], ['J5', -1.57, 1.57, .01, 'rad'],
@@ -33,6 +45,7 @@ $('rail-variant').addEventListener('change', event => switchModelVariant(event.t
 function renderState() {
   if (!simulation) return;
   const state = simulation.state();
+  mobileControls?.setState(state.paused ? 'paused' : state.running ? 'running' : 'idle');
   $('dual-status').textContent = state.paused ? `已暂停 · ${state.status}` : state.status;
   $('rail-start').disabled = state.running;
   $('rail-pause').disabled = !state.running;
@@ -70,8 +83,14 @@ async function main() {
     else { const steps = clock.steps(now, { paused: simulation.state().paused }); if (steps) simulation.step(steps); view.sync(data); view.setRailTeaState(simulation.state()); view.render(); if (now - lastUi > 150) { renderState(); lastUi = now; } }
     frameId = requestAnimationFrame(frame);
   }
+  if (mobileControls) $('rail-start').click();
   frameId = requestAnimationFrame(frame);
   window.rebotRail = { state: () => simulation.state(), renderMetrics: () => view.getRenderMetrics() };
   window.addEventListener('pagehide', event => { if (event.persisted) return; cancelAnimationFrame(frameId); simulation.dispose(); view.dispose(); data.delete(); model.delete(); });
 }
-main().catch(error => { console.error(error); $('rail-loading').hidden = true; $('dual-status').textContent = `场景加载失败：${error.message}`; $('dual-status').classList.add('is-error'); });
+main().catch(error => { console.error(error); $('rail-loading').hidden = true; $('dual-status').textContent = `场景加载失败：${error.message}`; $('dual-status').classList.add('is-error');
+  if (mobileControls) {
+    $('rail-loading').hidden = false;
+    $('rail-loading-text').textContent = $('dual-status').textContent;
+    mobileControls.setState('error');
+  } });

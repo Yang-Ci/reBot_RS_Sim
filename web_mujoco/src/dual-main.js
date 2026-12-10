@@ -1,4 +1,5 @@
 import './dual-style.css';
+import { createMobileControls } from './mobile-controls.js';
 import { loadMujocoModule, loadRsScene } from './load-model.js';
 import { createSceneView } from './scene-view.js';
 import { MODEL_VARIANTS, switchModelVariant } from './model-variants.js';
@@ -77,6 +78,17 @@ document.body.innerHTML = `
   </main>`;
 
 const $ = (id) => document.getElementById(id);
+const mobileControls = document.documentElement.classList.contains('demo-mobile') ? createMobileControls({
+  start() {
+    if (simulation.state().paused) $('dual-pause').click();
+    else {
+      if ($('dual-start').disabled) reset();
+      $('dual-start').click();
+    }
+  },
+  pause() { if (!simulation.state().paused) $('dual-pause').click(); },
+  reset
+}) : null;
 const taskDock = document.querySelector('.dual-dock');
 const stages = { idle: '待命', preparing: '准备', aligning: '对准物体', opening: '张开夹爪', approach: '靠近物体', descend: '下降抓取', closing: '夹紧物体', lift: '抬起物体', transfer: '搬运中', place: '放置物体', release: '松开夹爪', retreat: '抬臂避让', settling: '确认放稳', returning: '回到中间待机位', complete: '已完成', failed: '未完成' };
 let simulation = null;
@@ -150,6 +162,7 @@ function sortingStatus(arms) {
 function renderState() {
   if (!simulation) return;
   const state = simulation.state();
+  mobileControls?.setState(planning ? 'loading' : state.paused ? 'paused' : state.running ? 'running' : 'idle');
   const coop = taskMode === 'cooperation';
   const collaboration = state.cooperation;
   renderTaskDock(planning || state.running);
@@ -313,6 +326,7 @@ async function main() {
     frameId = requestAnimationFrame(frame);
   }
   renderState();
+  if (mobileControls) $('dual-start').click();
   frameId = requestAnimationFrame(frame);
   void persistAppShell().catch(error=>console.warn('页面缓存未完成：',error));
   // Keep a read-only snapshot available for integration checks and diagnostics.
@@ -328,4 +342,9 @@ main().catch((error) => {
   $('dual-loading').hidden = true;
   $('dual-status').textContent = '场景加载失败，请检查网络后刷新页面。';
   $('dual-status').classList.add('is-error');
+  if (mobileControls) {
+    $('dual-loading').hidden = false;
+    $('dual-loading-text').textContent = $('dual-status').textContent;
+    mobileControls.setState('error');
+  }
 });

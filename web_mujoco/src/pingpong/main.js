@@ -2,8 +2,9 @@ import './style.css';
 import { onLangChange, t } from '../i18n.js';
 import { MODEL_VARIANTS, switchModelVariant } from '../model-variants.js';
 
-const { labelKey, embedUrl } = MODEL_VARIANTS.pingpong;
-document.documentElement.dataset.modelVariant = 'pingpong';
+const variant = MODEL_VARIANTS[new URLSearchParams(location.search).get('variant')];
+const { labelKey, embedUrl } = variant;
+document.documentElement.dataset.modelVariant = variant.id;
 document.body.innerHTML = `<main class="pingpong-page">
   <nav class="pingpong-nav">
     <a href="?variant=arm" class="pingpong-brand">reBot</a>
@@ -24,7 +25,7 @@ function translate() {
   document.title = `reBot · ${frame.title}`;
   select.setAttribute('aria-label', t('variant.aria'));
   select.replaceChildren(...Object.values(MODEL_VARIANTS).map(
-    ({ labelKey, id }) => new Option(t(labelKey), id, false, id === 'pingpong')
+    ({ labelKey, id }) => new Option(t(labelKey), id, false, id === variant.id)
   ));
   reset.textContent = t('btn.reset');
   original.textContent = t('pingpong.openOriginal');

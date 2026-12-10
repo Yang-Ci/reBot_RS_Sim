@@ -1,0 +1,3 @@
+The actor, assets, simulation and view modules are from the Welt-liu B601-RS ping-pong demo, revision a40fe0ecf161e8ec3b08caea6b4636ff780a2698.
+https://github.com/Welt-liu/rebot-b601-pingpong/tree/a40fe0ecf161e8ec3b08caea6b4636ff780a2698/web_mujoco/src
+License: Apache-2.0. The mobile player loads the model and learned policy from the original published demo.

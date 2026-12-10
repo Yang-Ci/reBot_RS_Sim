@@ -1,0 +1,15 @@
+html.demo-mobile, .demo-mobile body { margin: 0; height: 100%; overflow: hidden; }
+.demo-mobile body { display: flex; flex-direction: column; background: #f7f5ee; }
+.demo-mobile :is(.dual-app, .mobile-stage) { position: relative; flex: 1 1 0; min-height: 0; height: auto; width: 100%; overflow: hidden; }
+.demo-mobile .dual-app > :not(#dual-viewport, .dual-loading),
+.demo-mobile .pingpong-nav { display: none; }
+.demo-mobile .mobile-stage iframe, .demo-mobile #bounce-view,
+.demo-mobile #bounce-view canvas { display: block; width: 100%; height: 100%; border: 0; }
+.demo-mobile #bounce-view canvas { touch-action: none; }
+.mobile-load-status { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 16px; color: #30342c; background: #ede8dc; font: 600 14px/1.5 system-ui, sans-serif; }
+.mobile-load-status[hidden] { display: none; }
+.mobile-controls { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; flex: none; padding: 8px 10px; padding-bottom: max(8px,env(safe-area-inset-bottom)); border-top: 1px solid #cdc9bc; background: #f7f5ee; }
+.demo-mobile .mobile-controls button, .mobile-scene-picker { min-height: 44px; margin: 0; padding: 4px 8px; border: 1px solid #58584e; border-radius: 8px; background: #fffdf7; color: #20231e; font: 650 15px/1.2 system-ui,sans-serif; cursor: pointer; }
+.demo-mobile .mobile-controls button:disabled { opacity: .48; cursor: default; }
+.mobile-controls button:focus-visible, .mobile-scene-picker:focus-visible { outline: 2px solid #cd581b; outline-offset: 2px; }
+.mobile-scene-picker { align-self: flex-start; margin: 5px 10px; }

@@ -54,7 +54,11 @@ export const MODEL_VARIANTS = Object.freeze({
     hasAgv: false,
     view: Object.freeze({ environment: 'rail', position: [-.85, -1, .68], target: [.08, -.12, .06], near: .02, far: 20 })
   }),
-  stack: Object.freeze({ ...standardArm, id: 'stack', labelKey: 'variant.stack' }),
+  stack: Object.freeze({
+    id: 'stack',
+    labelKey: 'variant.stack',
+    embedUrl: 'https://279070161-sketch.github.io/reBot/sim_web/index.html'
+  }),
   arm: standardArm,
   agv: Object.freeze({
     id: 'agv',

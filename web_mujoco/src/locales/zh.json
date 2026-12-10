@@ -259,6 +259,8 @@
   "part.desc.component": "属于 {body} 的机械组件。",
   "part.desc.camera": "RealSense D405 腕部视觉组件，采用 30° 向下支架并随末端执行器运动。",
   "variant.railTea": "轨道倒茶",
+  "demo.start": "开始",
+  "demo.pause": "暂停",
   "variant.stack": "叠叠乐",
   "variant.pingpong": "机械臂颠乒乓球",
   "pingpong.openOriginal": "打开原站 ↗"
