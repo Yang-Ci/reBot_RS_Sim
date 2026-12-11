@@ -4,11 +4,33 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Seeed-reBot RS-Sim</title>
+  <script>
+    // Select the launch surface before the shared simulator stylesheet can paint.
+    const requestedScene = new URLSearchParams(location.search).get('variant');
+    if (['pingpong', 'stack', 'dual', 'rail-tea'].includes(requestedScene)) {
+      document.documentElement.classList.add('light-scene');
+    }
+  </script>
+  <style>
+    .scene-startup { display: none; }
+    html.light-scene { background: #ede8dc; color-scheme: light; }
+    .light-scene body:has(> .scene-startup) { background: inherit; }
+    .light-scene .scene-startup {
+      display: grid;
+      height: 100%;
+      margin: 0;
+      place-items: center;
+      color: #475569;
+      font: 500 14px system-ui, sans-serif;
+    }
+    .light-scene .scene-startup + .app { display: none; }
+  </style>
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="shortcut icon" href="/favicon.ico">
   <link rel="stylesheet" href="/src/style.css">
 </head>
 <body>
+  <p class="scene-startup" role="status">Loading…</p>
   <main class="app">
     <section class="viewport" id="viewport">
       <div class="loading-overlay" id="loading-overlay" role="status" aria-live="polite">
