@@ -1,4 +1,5 @@
 import './dual-style.css';
+import { t } from './i18n.js';
 import { createMobileControls } from './mobile-controls.js';
 import { loadMujocoModule, loadRsScene } from './load-model.js';
 import { createSceneView } from './scene-view.js';
@@ -79,6 +80,7 @@ document.body.innerHTML = `
 
 const $ = (id) => document.getElementById(id);
 const mobileControls = document.documentElement.classList.contains('demo-mobile') ? createMobileControls({
+  metrics: [['coopPhase', '', t], ['holding', '', t]],
   start() {
     if (simulation.state().paused) $('dual-pause').click();
     else {
@@ -194,9 +196,20 @@ function renderState() {
   });
   let progress = count;
   for (const arm of Object.values(state.arms)) if (arm.running && !state.completed.includes(arm.selectedId)) progress += arm.progress;
-  $('dual-progress-fill').style.width = `${(coop ? collaboration.progress : progress / 4) * 100}%`;
+  const percent = (coop ? collaboration.progress : progress / 4) * 100;
+  $('dual-progress-fill').style.width = percent + '%';
   const phaseIndex = !coffee && collaboration.phase.startsWith('return-') ? 4 : phases.findIndex((phase) => phase[0] === collaboration.phase);
   const currentStep = coffee ? phaseIndex < 8 ? 0 : phaseIndex < 11 ? 1 : phaseIndex < 15 ? 2 : 3 : phaseIndex < 2 ? 0 : phaseIndex < 4 ? 1 : phaseIndex < 7 ? 2 : 3;
+  if (mobileControls) {
+    const phaseKeys = ['demo.pickPair', 'demo.meet', 'demo.insertSpoon', 'demo.setDown'];
+    let phase = 'demo.idle';
+    if (state.error) phase = 'demo.stopped';
+    else if (collaboration.complete) phase = 'demo.finished';
+    else if (state.running) phase = phaseKeys[currentStep];
+    const held = [collaboration.cupHeld && 'cup', collaboration.spoonHeld && 'spoon'].filter(Boolean);
+    const holding = held.length === 2 ? 'demo.pair' : 'demo.' + (held[0] || 'emptyHand');
+    mobileControls.updateReadings({ coopPhase: phase, holding });
+  }
   $('dual-coop-phases').querySelectorAll('li').forEach((node, index) => {
     node.classList.toggle('is-current', state.running && index === currentStep);
     node.classList.toggle('is-done', collaboration.complete || state.running && index < currentStep);

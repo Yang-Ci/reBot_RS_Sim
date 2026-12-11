@@ -24,6 +24,7 @@ document.body.innerHTML = `<main class="dual-app">
 </main>`;
 const $ = id => document.getElementById(id);
 const mobileControls = document.documentElement.classList.contains('demo-mobile') ? createMobileControls({
+  metrics: [['tilt', '°'], ['fill', '%']],
   start() {
     if (simulation.state().paused) $('rail-pause').click();
     else {
@@ -46,6 +47,7 @@ function renderState() {
   if (!simulation) return;
   const state = simulation.state();
   mobileControls?.setState(state.paused ? 'paused' : state.running ? 'running' : 'idle');
+  mobileControls?.updateReadings({ tilt: Math.round(state.potTilt * 180 / Math.PI), fill: Math.round(state.cupFill * 100) });
   $('dual-status').textContent = state.paused ? `已暂停 · ${state.status}` : state.status;
   $('rail-start').disabled = state.running;
   $('rail-pause').disabled = !state.running;

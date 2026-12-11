@@ -16,10 +16,12 @@ function load(autoplay) {
   status.hidden = false;
   status.textContent = t('loading.title');
   controls.setState('loading');
+  controls.updateReadings({});
   original.searchParams.set('autoplay', autoplay ? '1' : '0');
   frame.src = original.href;
 }
 const controls = createMobileControls({
+  metrics: [['placed', ''], ['targetBlock', '', t]],
   start() { send('start'); },
   pause() { send('pause'); },
   reset() { load(false); }
@@ -30,5 +32,9 @@ window.addEventListener('message', event => {
   if (type !== 'rebot:classic-state' || !['idle', 'running', 'paused'].includes(state)) return;
   status.hidden = true;
   controls.setState(state);
+  const { placed, target } = event.data;
+  const count = Number.isInteger(placed) && placed >= 0 && placed <= 3 ? placed + ' / 3' : null;
+  const block = ['blue', 'red', 'yellow'].includes(target) ? 'vision.' + target : null;
+  controls.updateReadings({ placed: count, targetBlock: block });
 });
 load(true);

@@ -22,16 +22,24 @@ function start() {
   controls.setState('running');
 }
 const controls = createMobileControls({
+  metrics: [['hits', ''], ['apex', 'cm'], ['best', 'cm'], ['seconds', 's']],
   start,
   pause() { playing = false; clock.reset(); controls.setState('paused'); },
   reset() {
     playing = false;
     simulation.reset();
+    controls.setState('idle');
+    updateReadings();
     clock.reset();
     view.render();
-    controls.setState('idle');
   }
 });
+
+function updateReadings() {
+  const { hits, apex, bestApex, seconds } = simulation.state;
+  const cm = height => height == null ? null : Math.round(height * 100);
+  controls.updateReadings({ hits, apex: cm(apex), best: cm(bestApex), seconds: seconds.toFixed(1) });
+}
 
 async function readAsset(name, compressed) {
   const url = new URL('demo/' + name, MODEL_VARIANTS.pingpong.embedUrl);
@@ -49,12 +57,17 @@ async function boot() {
   clock = createSimulationClock(config.servoDt, { maxFrameSeconds: .08 });
   status.hidden = true;
   start();
+  let lastReading = -Infinity;
   function draw(now) {
     const steps = clock.steps(now, { paused: !playing || document.hidden });
     for (let i = 0; i < steps; i++) simulation.step();
     if (playing && simulation.state.phase === 'finished' && !simulation.ball.visible) {
       playing = false;
       controls.setState('idle');
+    }
+    if (steps && (now - lastReading >= 100 || !playing)) {
+      updateReadings();
+      lastReading = now;
     }
     if (view.stepCamera() || steps) view.render();
     requestAnimationFrame(draw);
